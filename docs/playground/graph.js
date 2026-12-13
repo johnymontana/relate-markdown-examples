@@ -64,6 +64,7 @@ export function drawNetwork(target, links, focus, files) {
         "text-anchor": "middle",
         fill: "var(--ink)",
         "font-size": 12,
+      ...(short.length > 14 && { textLength: 138, lengthAdjust: "spacingAndGlyphs" }),
       },
       short,
     );
@@ -92,6 +93,7 @@ export function drawNetwork(target, links, focus, files) {
         y: y - 8,
         "text-anchor": "middle",
         "font-size": 11,
+        ...(types.size > 1 && { textLength: 140, lengthAdjust: "spacingAndGlyphs" }),
         fill: "var(--blue)",
       },
       [...types].join(" + "),
