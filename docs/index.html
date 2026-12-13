@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Relate Markdown examples · William Lyon</title>
+    <link rel="stylesheet" href="playground/style.css" />
+    <style>
+      main {
+        margin: 6vh auto;
+      }
+      h1 {
+        font-size: clamp(2.4rem, 6vw, 4.7rem);
+        max-width: 800px;
+      }
+      p {
+        font-size: 1.05rem;
+        margin: 1em 0;
+        max-width: 650px;
+      }
+      .columns a {
+        display: block;
+        padding: 22px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        text-decoration: none;
+        background: var(--wash);
+      }
+      .columns a:hover {
+        border-color: var(--blue);
+      }
+      .columns p {
+        font-size: 0.96rem;
+        margin-bottom: 0;
+      }
+      code {
+        font-family: var(--code);
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="https://lyonwj.com">William Lyon</a
+      ><a href="https://github.com/johnymontana/relate-markdown-examples"
+        >GitHub ↗</a
+      >
+    </header>
+    <main>
+      <h1>What can you ask a folder of Markdown files?</h1>
+      <p>
+        Follow a decision across a codebase, review a proposed memory or trace
+        the source of a metric. Try these two experiments in your browser, then
+        run all ten examples locally.
+      </p>
+      <div class="columns">
+        <a href="playground/"
+          ><h2>Markdown playground →</h2>
+          <p>
+            Edit the files and run Cypher with Relate 1.6 compiled to
+            WebAssembly. Five editable datasets. No server or API key.
+          </p></a
+        >
+        <a href="adr-report/"
+          ><h2>ADR explorer →</h2>
+          <p>
+            Explore 749 architecture decisions from the Relate project. Find the
+            one citation that changes the outcome of two review queries.
+          </p></a
+        >
+      </div>
+      <p>
+        <a
+          href="https://github.com/johnymontana/relate-markdown-examples#quick-start"
+          >Get started locally</a
+        >
+        with <code>uv run demo --all</code>.
+      </p>
+    </main>
+  </body>
+</html>

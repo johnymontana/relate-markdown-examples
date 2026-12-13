@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Architecture decisions · Relate 1.6.0</title>
+    <link rel="stylesheet" href="../playground/style.css" />
+    <style>
+      main {
+        display: grid;
+        gap: 18px;
+      }
+      p {
+        max-width: 760px;
+      }
+      #summary {
+        font-size: 1rem;
+      }
+      #metrics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+        padding: 18px;
+        background: var(--wash);
+        border-radius: 10px;
+      }
+      strong {
+        display: block;
+        font:
+          600 1.6em Georgia,
+          serif;
+        color: var(--ink);
+      }
+      .tabs {
+        margin: 0;
+      }
+      input,
+      select {
+        max-width: 100%;
+        width: 100%;
+        font-family: inherit;
+        font-size: 0.9rem;
+      }
+      #paths {
+        max-height: 300px;
+      }
+      td button,
+      #links button {
+        font: inherit;
+        text-align: left;
+        color: var(--blue);
+        padding: 4px 6px;
+      }
+      #links {
+        max-height: 340px;
+        overflow: auto;
+      }
+      #links > div {
+        display: grid;
+        grid-template-columns: minmax(120px, auto) 1fr;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 6px;
+      }
+      #links span {
+        font: bold 13px var(--code);
+        color: var(--blue);
+      }
+      #links .replaces {
+        color: var(--warning);
+      }
+      #detail {
+        padding: 15px;
+        background: var(--wash);
+        border-radius: 8px;
+        display: grid;
+        gap: 8px;
+      }
+      small {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .hint {
+        margin: 0;
+      }
+      @media (max-width: 600px) {
+        #links > div {
+          display: block;
+        }
+        #links button {
+          display: block;
+          width: 100%;
+        }
+        td,
+        th {
+          min-width: 85px;
+          padding: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../">Relate / Markdown</a
+      ><a href="../playground/">Playground ↗</a>
+    </header>
+    <main>
+      <h1>Architecture decisions in Relate</h1>
+      <p>
+        Which accepted decisions still cite a superseded one? Inspect the
+        replacement before suggesting an edit. Historical references can be
+        intentional.
+      </p>
+      <div id="metrics">Loading the v1.6.0 snapshot…</div>
+      <div
+        id="filters"
+        class="tabs"
+        role="group"
+        aria-label="Citation filter"
+      ></div>
+      <p id="summary" role="status"></p>
+      <p class="hint">
+        Try <b>Difference</b>. ADR-0155 cites ADR-0158, which changed how the
+        suite pulls data. The other replacement, ADR-0176, changed how it
+        reports failures.
+      </p>
+      <div
+        id="paths"
+        class="scroll"
+        tabindex="0"
+        role="region"
+        aria-label="Review paths"
+      ></div>
+      <h2 id="explore">Explore all decisions</h2>
+      <div class="columns">
+        <div>
+          <label for="search">Filter by title, ID, status or area</label
+          ><input
+            id="search"
+            type="search"
+            placeholder="e.g. 0155 or checkpoint"
+          />
+        </div>
+        <div>
+          <label for="decision">Decision</label
+          ><select id="decision"></select>
+        </div>
+      </div>
+      <div id="detail" aria-live="polite"></div>
+      <div id="links"></div>
+      <details>
+        <summary>More queries and results</summary>
+        <div id="more"></div>
+      </details>
+      <small
+        >Precomputed with Relate v1.6.0 ·
+        <a
+          href="https://github.com/johnymontana/relate-markdown-examples/tree/main/examples/03-relate-adrs"
+          >Cypher and reproduction steps</a
+        >
+        ·
+        <a href="https://github.com/relatedb/relate/tree/v1.6.0/docs/adr"
+          >Original Markdown</a
+        ></small
+      >
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

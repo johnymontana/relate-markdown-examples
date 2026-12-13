@@ -1,0 +1,24 @@
+name: Examples
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: astral-sh/setup-uv@v6
+      - name: Install Relate 1.6.0
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 -o relate https://github.com/relatedb/relate/releases/download/v1.6.0/relate-linux-amd64
+          echo 'b4c5e0884d93d4ecc4af15e4e618dc3750814c7861f021aa60dcf13b7ff90c93  relate' | sha256sum -c -
+          chmod +x relate
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: uv sync --locked --python 3.13
+      - run: uv run --locked pytest -q
+      - run: uv run --locked demo --all
+      - run: uv run --locked experiments/agent-lab/compare.py --self-test
