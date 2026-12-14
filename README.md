@@ -1,5 +1,9 @@
 # Relate Markdown examples
 
+> **These examples have moved to [example 04 in relate-examples](https://github.com/johnymontana/relate-examples/tree/main/examples/04-markdown).**
+> [Open the current demos](https://johnymontana.github.io/relate-examples/04-markdown/) · [Download the latest ZIP](https://johnymontana.github.io/relate-examples/04-markdown/markdown.zip)
+> This repository preserves the original [v1.0.0 release](https://github.com/johnymontana/relate-markdown-examples/releases/tag/v1.0.0) and its history. The instructions below refer to that version.
+
 [Edit a vault in your browser](https://johnymontana.github.io/relate-markdown-examples/playground/) · [Explore 749 architecture decisions](https://johnymontana.github.io/relate-markdown-examples/adr-report/) · [Download v1.0.0](https://github.com/johnymontana/relate-markdown-examples/releases/download/v1.0.0/relate-markdown-examples.zip)
 
 Which runbook still follows a retired decision? Which two reports rely on the same source? What should an agent recall after a project changes its test command? Try these questions with real Markdown files and Cypher.
